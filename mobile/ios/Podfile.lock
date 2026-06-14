@@ -1,8 +1,5 @@
 PODS:
   - boost (1.84.0)
-  - CocoaLumberjack (3.8.5):
-    - CocoaLumberjack/Core (= 3.8.5)
-  - CocoaLumberjack/Core (3.8.5)
   - DoubleConversion (1.1.6)
   - FBLazyVector (0.76.0)
   - fmt (9.1.0)
@@ -1599,9 +1596,6 @@ PODS:
     - React-logger (= 0.76.0)
     - React-perflogger (= 0.76.0)
     - React-utils (= 0.76.0)
-  - RNBackgroundGeolocation (4.16.5):
-    - CocoaLumberjack (~> 3.8.5)
-    - React-Core
   - RNCAsyncStorage (2.0.0):
     - DoubleConversion
     - glog
@@ -1623,7 +1617,7 @@ PODS:
     - ReactCommon/turbomodule/bridging
     - ReactCommon/turbomodule/core
     - Yoga
-  - RNGestureHandler (2.20.0):
+  - RNGestureHandler (2.20.2):
     - DoubleConversion
     - glog
     - hermes-engine
@@ -1732,12 +1726,6 @@ PODS:
     - ReactCommon/turbomodule/core
     - Yoga
   - SocketRocket (0.7.1)
-  - VisionCamera (4.5.0):
-    - VisionCamera/Core (= 4.5.0)
-    - VisionCamera/React (= 4.5.0)
-  - VisionCamera/Core (4.5.0)
-  - VisionCamera/React (4.5.0):
-    - React-Core
   - Yoga (0.0.0)
 
 DEPENDENCIES:
@@ -1807,18 +1795,15 @@ DEPENDENCIES:
   - React-utils (from `../node_modules/react-native/ReactCommon/react/utils`)
   - ReactCodegen (from `build/generated/ios`)
   - ReactCommon/turbomodule/core (from `../node_modules/react-native/ReactCommon`)
-  - RNBackgroundGeolocation (from `../node_modules/react-native-background-geolocation`)
   - "RNCAsyncStorage (from `../node_modules/@react-native-async-storage/async-storage`)"
   - RNGestureHandler (from `../node_modules/react-native-gesture-handler`)
   - RNKeychain (from `../node_modules/react-native-keychain`)
   - RNPermissions (from `../node_modules/react-native-permissions`)
   - RNScreens (from `../node_modules/react-native-screens`)
-  - VisionCamera (from `../node_modules/react-native-vision-camera`)
   - Yoga (from `../node_modules/react-native/ReactCommon/yoga`)
 
 SPEC REPOS:
   trunk:
-    - CocoaLumberjack
     - SocketRocket
 
 EXTERNAL SOURCES:
@@ -1951,8 +1936,6 @@ EXTERNAL SOURCES:
     :path: build/generated/ios
   ReactCommon:
     :path: "../node_modules/react-native/ReactCommon"
-  RNBackgroundGeolocation:
-    :path: "../node_modules/react-native-background-geolocation"
   RNCAsyncStorage:
     :path: "../node_modules/@react-native-async-storage/async-storage"
   RNGestureHandler:
@@ -1963,14 +1946,11 @@ EXTERNAL SOURCES:
     :path: "../node_modules/react-native-permissions"
   RNScreens:
     :path: "../node_modules/react-native-screens"
-  VisionCamera:
-    :path: "../node_modules/react-native-vision-camera"
   Yoga:
     :path: "../node_modules/react-native/ReactCommon/yoga"
 
 SPEC CHECKSUMS:
   boost: 1dca942403ed9342f98334bf4c3621f011aa7946
-  CocoaLumberjack: 6a459bc897d6d80bd1b8c78482ec7ad05dffc3f0
   DoubleConversion: f16ae600a246532c4020132d54af21d0ddb2a385
   FBLazyVector: aa59bef5c46e93168bffcf3dc37ee1e176de799a
   fmt: 10c6e61f4be25dc963c36bd73fc7b1705fe975be
@@ -2034,14 +2014,12 @@ SPEC CHECKSUMS:
   React-utils: e74516d5b9483c5530ec61e249e28b88729321d2
   ReactCodegen: ff7512e124e3dc1363a4930a209d033354d2042a
   ReactCommon: cde69a75746e8d7131f61c27155ee9dc42117003
-  RNBackgroundGeolocation: aa015cc48d107616d56883b0eaef73f48ed71e95
   RNCAsyncStorage: 9e99a3fbfeb326223e002df036a6522de3c99ad1
-  RNGestureHandler: fa8c03ca612035ac3e80b9f95c098566928ded5f
+  RNGestureHandler: 16ef3dc2d7ecb09f240f25df5255953c4098819b
   RNKeychain: 80aa0e656f13876f3734d2ef25ac45a5e835c610
   RNPermissions: ea377543b075b4534495a4e4c3d795d37e59b13d
   RNScreens: e6e9c91fc2507887016a184e00013a1240580b85
   SocketRocket: d4aabe649be1e368d1318fdf28a022d714d65748
-  VisionCamera: 499873729ea4f22e82b726428b546b0d2531ff37
   Yoga: f8ec45ce98bba1bc93dd28f2ee37215180e6d2b6
 
 PODFILE CHECKSUM: ec5805a694bb368f81f2de5ab0ff52af008aa893
