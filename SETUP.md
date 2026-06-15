@@ -218,6 +218,26 @@ These are real for production but optional for the dev workflow:
       is stubbed in `liveness.rs::put_to_r2`)
 - [ ] APNs / FCM push delivery (the outbox + scheduled reminders
       are in place; the actual notification send is a no-op)
-- [ ] Mobile deep links (the AcceptInvite screen exists; wiring it
-      to a custom URL scheme needs `Info.plist` / `AndroidManifest.xml`)
-- [ ] iOS build (RN 0.76 + Xcode 16 + Folly link error; fix in 0.78+)
+- [ ] Universal Links (`https://tiktokattendance.com/invite/<token>`
+      → app) — needs a real domain, `apple-app-site-association`, and
+      `assetlinks.json`. The custom scheme (`tiktokattendance://`) is
+      wired and works for email/SMS invite links.
+- [ ] `super_admin` role — present in the `org_role` enum, the mobile
+      types, the API spec, and the middleware role allowlist, but no
+      route currently grants it any power. Reserved for the future
+      platform-level admin feature (cross-org management, billing).
+      Today the highest per-org role (`owner`) is what admins get.
+
+### Recently wired
+
+- [x] iOS build — `mobile/ios/Podfile` carries a
+      `-Wno-error=non-modular-include-in-framework-module` workaround
+      for RN 0.76 + Xcode 16. Verified with `xcodebuild ... -sdk
+      iphonesimulator` reaching `** BUILD SUCCEEDED **`. The upstream
+      fix lands in RN 0.78+, at which point the workaround can be
+      removed.
+- [x] Mobile deep links — `tiktokattendance://invite/<token>` opens
+      the `AcceptInvite` screen via React Navigation's `linking`
+      config. Custom URL scheme registered on iOS
+      (`CFBundleURLTypes`) and Android (intent-filter on
+      `MainActivity`).
