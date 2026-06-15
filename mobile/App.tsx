@@ -11,9 +11,19 @@ import { startQueueFlusher } from "@/queueFlusher";
 
 import { NavigationContainer, DefaultTheme } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
+import type { LinkingOptions } from "@react-navigation/native";
 import type { RootStackParamList } from "@/navigation";
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
+
+const linking: LinkingOptions<RootStackParamList> = {
+  prefixes: ["tiktokattendance://"],
+  config: {
+    screens: {
+      AcceptInvite: "invite/:token",
+    },
+  },
+};
 
 const darkTheme = {
   ...DefaultTheme,
@@ -38,7 +48,7 @@ export default function App() {
   }, [hydrate]);
 
   return (
-    <NavigationContainer theme={darkTheme}>
+    <NavigationContainer theme={darkTheme} linking={linking}>
       <Stack.Navigator
         screenOptions={{
           headerStyle: { backgroundColor: "#14141b" },
