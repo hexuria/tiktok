@@ -1,4 +1,4 @@
-# TikTok Attendance App — API Endpoints
+# 04 — API Reference
 
 Base path for all API routes:
 
@@ -13,6 +13,20 @@ Authorization: Bearer <access_token>
 ```
 
 Most request and response bodies should use JSON. File uploads should use presigned Cloudflare R2 URLs, not direct multipart uploads to the API.
+
+## Conventions
+
+- **Timestamps** are RFC 3339 strings with a `Z` suffix (UTC). The backend serializes everything as `TIMESTAMPTZ`; the mobile and admin apps parse with `new Date(...)` / `Date.parse(...)`.
+- **IDs** are UUIDs (RFC 4122). The backend uses `gen_random_uuid()` from pgcrypto.
+- **Errors** follow a consistent envelope: `{ "error": { "code": "STRING_CODE", "message": "human readable" } }`. See [§ 13 Error Response Format](#13-error-response-format) below.
+- **Authentication** is JWT (HS256) issued by `POST /auth/login` or `POST /auth/register`. The token's `exp` and `iat` claims are required. Refresh via `POST /auth/refresh`.
+- **Authorization** for org-scoped routes: the path must include `/organizations/{org_id}/...`. The middleware checks the JWT user is an **active member** of that org. See [`02-architecture.md`](../02-architecture.md) § "Authorization".
+- **Pagination** uses `?limit=N&offset=M` where applicable.
+- **Filtering** uses query params with snake_case names matching the column.
+
+## Server source of truth
+
+The route definitions in `backend/src/routes/*.rs` are the source of truth for the API shape. This document is regenerated from them when the API changes. If you find a discrepancy, fix the code first, then update this doc in the same PR.
 
 ## 1. Auth
 
