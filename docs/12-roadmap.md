@@ -92,10 +92,10 @@ These are real for production but optional for the dev workflow. None of them bl
       could surface new issues.
 - [ ] **No Android build verified** — only iOS. Could have AGP / NDK
       issues we haven't seen.
-- [ ] **e2e test scripts are not in the repo** — they live in
-      `/tmp/test_*.py`. Move them into `tests/e2e/` (or wherever
-      fits the eventual CI structure) so they survive a machine
-      wipe and run in CI.
+- [x] **e2e test scripts are in the repo** — moved from `/tmp/test_*.py`
+      to `tests/e2e/`. Use `os.environ.get("TIKTOK_TEST_PASSWORD")` with
+      a `/tmp/.tiktok_pwd` fallback. Verified: `make verify-e2e` is
+      12/12 PASS.
 - [ ] **Push subscriptions `user_id` has no backfill** — the
       `20260612233900_push_subscriptions_owner.sql` migration adds
       the column as nullable. Existing rows will have `NULL user_id`.
@@ -112,6 +112,16 @@ These are real for production but optional for the dev workflow. None of them bl
 - [ ] **No `/readyz` endpoint** — `/healthz` only confirms the
       process is up. A `/readyz` that pings the DB and R2 is the
       right signal for k8s readiness probes.
+- [ ] **Auth gap on top-level routes** — `require_auth_and_org_access`
+      only enforces when the path contains `/organizations/{org_id}/...`.
+      Routes mounted at the top level (e.g. `POST /api/v1/attendance/events`,
+      `POST /api/v1/photos/presign-upload`) bypass the middleware
+      even though they're registered in the protected router. Fix:
+      either move the org_id into the path, or have the middleware
+      also read the org_id from the body / a query param.
+      Symptom: a request without an `Authorization` header to
+      `POST /api/v1/attendance/events` returns 201 (event created),
+      not 401.
 
 ## Deferred from the original PRD
 

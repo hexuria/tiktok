@@ -87,18 +87,18 @@ fi
 
 # ----------------- e2e -----------------
 if [ "$BACKEND_ONLY" = false ]; then
-  run "[e2e] api.py (smoke tests)"          python3 /tmp/test_api.py
-  run "[e2e] anti_cheat.py (VPN + location)" python3 /tmp/test_anti_cheat.py
-  run "[e2e] work_sites.py"                 python3 /tmp/test_work_sites.py
-  run "[e2e] departments.py"                python3 /tmp/test_departments.py
-  run "[e2e] employees.py"                  python3 /tmp/test_employees.py
-  run "[e2e] photos.py"                     python3 /tmp/test_photos.py
-  run "[e2e] attendance.py"                 python3 /tmp/test_attendance.py
-  run "[e2e] attest.py (device attestation)" python3 /tmp/test_attest.py
-  run "[e2e] devices_reminders.py"          python3 /tmp/test_devices_reminders.py
-  run "[e2e] invites.py (invite flow)"      python3 /tmp/test_invites.py
-  run "[e2e] liveness.py (selfie video)"    python3 /tmp/test_liveness.py
-  run "[e2e] reports.py (CSV export)"       python3 /tmp/test_reports.py
+  run "[e2e] api.py (smoke tests)"          python3 "$ROOT/tests/e2e/test_api.py"
+  run "[e2e] anti_cheat.py (VPN + location)" python3 "$ROOT/tests/e2e/test_anti_cheat.py"
+  run "[e2e] work_sites.py"                 python3 "$ROOT/tests/e2e/test_work_sites.py"
+  run "[e2e] departments.py"                python3 "$ROOT/tests/e2e/test_departments.py"
+  run "[e2e] employees.py"                  python3 "$ROOT/tests/e2e/test_employees.py"
+  run "[e2e] photos.py"                     python3 "$ROOT/tests/e2e/test_photos.py"
+  run "[e2e] attendance.py"                 python3 "$ROOT/tests/e2e/test_attendance.py"
+  run "[e2e] attest.py (device attestation)" python3 "$ROOT/tests/e2e/test_attest.py"
+  run "[e2e] devices_reminders.py"          python3 "$ROOT/tests/e2e/test_devices_reminders.py"
+  run "[e2e] invites.py (invite flow)"      python3 "$ROOT/tests/e2e/test_invites.py"
+  run "[e2e] liveness.py (selfie video)"    python3 "$ROOT/tests/e2e/test_liveness.py"
+  run "[e2e] reports.py (CSV export)"       python3 "$ROOT/tests/e2e/test_reports.py"
 fi
 
 # ----------------- summary -----------------

@@ -51,7 +51,7 @@ The `Makefile` at the repo root is the entry point for almost everything. Run `m
 
 ## The 12 e2e suites
 
-`make verify-e2e` runs these Python scripts against the live backend. They live in `/tmp/test_*.py` (outside the repo, on purpose — they were created during the build of each feature and pinned to the running backend).
+`make verify-e2e` runs these Python scripts against the live backend. They live in **`tests/e2e/`** in the repo (version-controlled, CI-runnable, machine-wipe-proof).
 
 | # | Script | Coverage |
 |---|---|---|
@@ -71,10 +71,10 @@ The `Makefile` at the repo root is the entry point for almost everything. Run `m
 To drill into a failure:
 
 ```bash
-python3 /tmp/test_invites.py
+python3 tests/e2e/test_invites.py
 ```
 
-The script prints the full traceback. **Note**: the e2e suite is not in the repo. If you lose `/tmp/test_*.py`, recreate them by following the request shapes in [`04-api.md`](04-api.md) (the suite is essentially a 1:1 codification of the API).
+The script prints the full traceback. **Note**: the test scripts use `os.environ.get("TIKTOK_TEST_PASSWORD")` with a fallback to `/tmp/.tiktok_pwd` (the file the harness writes). When running standalone, either export the env var or keep the password file in place.
 
 ## Common dev tasks
 
