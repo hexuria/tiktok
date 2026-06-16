@@ -125,11 +125,11 @@ This boots the Metro bundler and the iOS simulator. First run will install the i
 
 ## 6. Seed data (optional, for trying it out)
 
-The test scripts in `/tmp/test_*.py` create their own fixtures. If you want a stable seed user for manual exploration:
+The test scripts in `tests/e2e/test_*.py` create their own fixtures. If you want a stable seed user for manual exploration:
 
 ```bash
 # from repo root
-TIKTOK_TEST_PASSWORD=$(cat /tmp/.tiktok_pwd) python3 /tmp/test_api.py
+TIKTOK_TEST_PASSWORD=$(cat /tmp/.tiktok_pwd) python3 tests/e2e/test_api.py
 ```
 
 This creates Alice (`alice@example.com`) as a member of Acme Ltd with the password you wrote to `/tmp/.tiktok_pwd`.

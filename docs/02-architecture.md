@@ -95,7 +95,7 @@ Every route module exposes `public_router()` + `protected_router()` (and sometim
 | `departments` | — | CRUD under `/organizations/{org_id}/departments` |
 | `employees` | — | CRUD under `/organizations/{org_id}/employees` |
 | `work_sites` | — | CRUD under `/organizations/{org_id}/work-sites` |
-| `attendance` | — | `POST/GET /organizations/{org_id}/attendance/events`, `GET/PATCH /organizations/{org_id}/attendance/events/{id}` |
+| `attendance` | — | `POST/GET /api/v1/attendance/events`, `GET/PATCH /api/v1/attendance/events/{id}` (org_id in the body) |
 | `photos` | `POST /photos/local-upload/{token}` (dev fallback only) | `POST /photos/presign-upload`, `POST /photos/confirm-upload` |
 | `liveness` | `POST /liveness/frames`, `GET /liveness/frames/{id}` | `POST /liveness/score` |
 | `anti_cheat` | `POST /anti-cheat/location-consistency`, `POST /anti-cheat/impossible-travel`, `GET /anti-cheat/health` | `POST /anti-cheat/vpn-check`, `POST /anti-cheat/attest` |

@@ -4,6 +4,31 @@ Recent commits, condensed. For the full history, see `git log`.
 
 ## 2026-06
 
+### `f51ade1` — Move e2e test scripts into the repo at tests/e2e/
+- 12 Python e2e scripts moved from `/tmp/test_*.py` (wiped on reboot)
+  into version-controlled `tests/e2e/`. The 5 existing ones were
+  copied; the 7 missing ones (api, anti_cheat, work_sites,
+  departments, employees, photos, attendance) were written from
+  scratch against the API spec.
+- All 12 use `os.environ.get("TIKTOK_TEST_PASSWORD")` with a
+  `/tmp/.tiktok_pwd` fallback.
+- `verify.sh` now points at `$ROOT/tests/e2e/*.py`.
+- Surfaced a real backend auth gap: `POST /api/v1/attendance/events`
+  and `POST /api/v1/photos/presign-upload` bypass the org-membership
+  middleware because the path doesn't include `/organizations/{org_id}/`.
+  Documented in `docs/12-roadmap.md`.
+
+### `fafea13` — Comprehensive documentation overhaul
+- Replaced the loose collection of `docs/*.md` + `SETUP.md` +
+  `setting_up.md` with a navigable, numbered structure under
+  `docs/`. 13 docs, 2 per-app READMEs that point at `docs/`.
+- New: `docs/02-architecture.md` (system diagrams + data flow),
+  `docs/08-getting-started.md` (clone → run → verify), `docs/09-day-to-day.md`
+  (common dev tasks), `docs/10-deployment.md` (build, ship, deploy),
+  `docs/11-runbook.md` (ops + troubleshooting), `docs/12-roadmap.md`
+  (recently wired + outstanding gaps), `docs/13-changelog.md`.
+- Removed: `SETUP.md`, `setting_up.md`, and 4 stale docs.
+
 ### `6bd4f11` — Update SETUP.md: check off iOS build + deep links, add new TODOs
 - Moved iOS build + mobile deep links to the "Recently wired" list
 - Added Universal Links and the `super_admin` role gap to outstanding items

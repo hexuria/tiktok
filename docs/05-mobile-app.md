@@ -236,4 +236,4 @@ pnpm start
 
 ## Testing the e2e from the app
 
-The Python e2e harness in [`/tmp/test_*.py`](../README.md) is the manual QA harness. The mobile app's API calls match the wire shapes those scripts assert. If a route changes shape, the Python suite will fail first — fix the script and the mobile code in the same PR.
+The Python e2e harness in [`tests/e2e/`](../../tests/e2e) is the manual QA harness. The mobile app's API calls match the wire shapes those scripts assert. If a route changes shape, the Python suite will fail first — fix the script and the mobile code in the same PR.

@@ -77,7 +77,7 @@ cd backend && sqlx migrate run
 
 ### `pnpm ios` fails with `non-modular-include-in-framework-module`
 
-RN 0.76 + Xcode 16 + Folly. The Podfile already has a workaround at `mobile/ios/Podfile:39-50`. If you regenerated the Pods:
+RN 0.76 + Xcode 16 + Folly. The Podfile workaround is at `mobile/ios/Podfile:35-50`. If you regenerated the Pods:
 
 ```bash
 cd mobile/ios

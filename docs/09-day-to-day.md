@@ -85,7 +85,7 @@ The script prints the full traceback. **Note**: the test scripts use `os.environ
    - Add the handler fn
    - Add the path + method to either `public_router()` (no auth) or `protected_router()` (auth + org membership)
 3. If the route is org-scoped, the path must be `/api/v1/organizations/{org_id}/...` so the middleware can extract the org ID. Use `Extension<AuthUser>` to read the JWT user.
-4. Add a test in `/tmp/test_<module>.py` (or extend an existing one).
+4. Add a test in `tests/e2e/test_<module>.py` (or extend an existing one).
 5. Run:
    ```bash
    cd backend
@@ -126,8 +126,8 @@ See [`03-database.md`](03-database.md) § "How to add a migration".
 
 ### Debug a failing e2e
 
-1. Find the script: `ls /tmp/test_*.py | xargs grep -l "<feature>"`.
-2. Run it standalone: `python3 /tmp/test_<feature>.py`.
+1. Find the script: `ls tests/e2e/test_*.py | xargs grep -l "<feature>"`.
+2. Run it standalone: `python3 tests/e2e/test_<feature>.py`.
 3. Read the traceback. Most failures are:
    - **401 / 403**: missing or wrong JWT, or missing org membership
    - **409**: trying to create a duplicate (slug, invite, etc.)
